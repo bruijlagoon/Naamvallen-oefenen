@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fall für Fall: Duitse naamvallen oefenen</title>
+<style>
+:root{--navy:#233975;--gold:#eec434;--ink:#1c2540;--muted:#5b6482;--bg:#f4f5f9;--line:#d5d9e6;--ok:#1d6b43;--okbg:#e7f4ed;--bad:#a8231b;--badbg:#fceceb}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.top{background:var(--navy);border-bottom:4px solid var(--gold);color:#fff}
+.top-in{max-width:780px;margin:0 auto;padding:14px 20px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.brand{font-size:22px;font-weight:bold;letter-spacing:.2px}
+.sub{font-size:14px;opacity:.85;flex:1}
+.link{background:none;border:1px solid rgba(255,255,255,.5);color:#fff;padding:6px 12px;border-radius:6px;font:inherit;font-size:14px;cursor:pointer}
+.link:hover{background:rgba(255,255,255,.12)}
+.wrap{max-width:780px;margin:0 auto;padding:22px 20px 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:28px}
+h1,h2,h3{color:var(--navy);margin:0 0 10px}
+h1{font-size:26px}h2{font-size:20px}h3{font-size:16px}
+p{margin:0 0 12px}
+em.de{font-style:normal;font-weight:bold;color:var(--navy)}
+button{font:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{background:var(--navy);color:#fff;border:2px solid var(--navy);padding:11px 22px;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer}
+.btn:hover{background:#1a2c5c}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.alt{background:#fff;color:var(--navy)}
+.btn.alt:hover{background:#eef0f7}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+fieldset{border:0;padding:0;margin:0 0 22px}
+legend{font-weight:bold;color:var(--navy);margin-bottom:8px;padding:0}
+.choice{display:block;padding:9px 12px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px;cursor:pointer}
+.choice:hover{border-color:var(--navy)}
+.choice input{margin-right:8px;accent-color:var(--navy)}
+.choice small{display:block;color:var(--muted);margin-left:24px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+@media(max-width:620px){.grid2{grid-template-columns:1fr}.card{padding:20px}}
+select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+.poolinfo{color:var(--muted);font-size:14px;margin-top:6px}
+/* spel */
+.stats{display:flex;gap:22px;align-items:baseline;margin-bottom:8px;font-size:15px;color:var(--muted);flex-wrap:wrap}
+.stats b{color:var(--navy);font-size:18px}
+.prog{height:6px;background:#e3e6f0;border-radius:3px;overflow:hidden;margin-bottom:18px}
+.prog i{display:block;height:100%;background:var(--gold)}
+.tbar{height:5px;background:#e3e6f0;border-radius:3px;overflow:hidden;margin:-10px 0 16px}
+.tbar i{display:block;height:100%;width:100%;background:var(--navy)}
+.cat{display:inline-block;font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--navy);background:#e9ecf6;border-radius:4px;padding:2px 8px;margin-bottom:10px}
+.prompt{color:var(--muted);font-size:15px;margin-bottom:6px}
+.sentence{font-size:clamp(21px,3.6vw,29px);line-height:1.55;margin:4px 0 24px;color:var(--ink)}
+.gap{display:inline-block;min-width:4.2em;text-align:center;border-bottom:3px solid var(--gold);font-weight:bold;color:var(--navy);padding:0 .3em}
+.gap.ok{color:var(--ok);border-color:var(--ok)}
+.gap.bad{color:var(--ok);border-color:var(--bad)}
+mark{background:#fff0b8;color:var(--ink);padding:0 .25em;border-bottom:3px solid var(--gold);font-weight:bold}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:2px solid var(--line);border-radius:8px;padding:13px 14px;font-size:20px;color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--navy);background:#f6f7fc}
+.opt .n{flex:none;width:26px;height:26px;border-radius:50%;background:#e9ecf6;color:var(--navy);font-size:14px;font-weight:bold;display:flex;align-items:center;justify-content:center}
+.opt small{display:block;font-size:13px;color:var(--muted)}
+.opt:disabled{cursor:default}
+.opt.correct{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt.dim{opacity:.55}
+.hintrow{margin-top:16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hintbtn{background:none;border:0;color:var(--navy);text-decoration:underline;cursor:pointer;padding:4px 0;font-size:15px}
+.hintbtn:disabled{color:var(--muted);text-decoration:none;cursor:default}
+.hint{background:#fff8dc;border-left:4px solid var(--gold);padding:10px 14px;border-radius:0 6px 6px 0;font-size:15px;margin-top:12px}
+.fb{margin-top:20px;padding:16px 18px;border-left:5px solid;border-radius:0 8px 8px 0}
+.fb.ok{background:var(--okbg);border-color:var(--ok)}
+.fb.bad{background:var(--badbg);border-color:var(--bad)}
+.fb-head{font-size:18px;font-weight:bold;margin-bottom:6px}
+.fb.ok .fb-head{color:var(--ok)}.fb.bad .fb-head{color:var(--bad)}
+.pts{font-weight:normal;font-size:15px;color:var(--muted);margin-left:8px}
+.fb p:last-child{margin-bottom:0}
+/* einde */
+.score{font-size:48px;font-weight:bold;color:var(--navy);line-height:1.1}
+.bar{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.bar .t{height:12px;background:#e3e6f0;border-radius:6px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--navy)}
+@media(max-width:560px){.bar{grid-template-columns:110px 1fr 56px}}
+.mist{border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:10px}
+.mist .sentence{font-size:19px;margin:0 0 8px}
+.mist p{font-size:15px;color:var(--ink);margin:0}
+/* spiekbrief */
+#modal{position:fixed;inset:0;background:rgba(20,28,60,.55);display:flex;align-items:flex-start;justify-content:center;padding:24px 14px;overflow:auto;z-index:10}
+#modal[hidden]{display:none}
+.sheet{background:#fff;border-radius:10px;max-width:760px;width:100%;padding:24px 26px}
+.sheet table{border-collapse:collapse;width:100%;margin:6px 0 18px;font-size:15px}
+.sheet th,.sheet td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+.sheet th{background:#e9ecf6;color:var(--navy)}
+.sheet .lbl{background:#f4f5f9;font-weight:bold}
+.sheet li{margin-bottom:4px}
+.sheet ul{padding-left:20px;margin:0 0 14px}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+html{scroll-behavior:smooth}
+.top{position:sticky;top:0;z-index:5}
+.top-in{max-width:960px}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav a,.nav button{color:#fff;text-decoration:none;font-size:14px;padding:6px 12px;border-radius:6px;border:1px solid transparent;background:none;cursor:pointer}
+.nav a:hover,.nav button:hover{background:rgba(255,255,255,.14)}
+.hero{background:var(--navy);color:#fff;padding:64px 20px 72px;border-bottom:4px solid var(--gold)}
+.hero-in{max-width:960px;margin:0 auto}
+.hero h1{color:#fff;font-size:clamp(30px,5vw,46px);line-height:1.15;max-width:620px;margin-bottom:16px}
+.hero p{font-size:18px;max-width:560px;opacity:.92;margin-bottom:26px}
+.hero .btn{background:var(--gold);border-color:var(--gold);color:var(--navy);display:inline-block;text-decoration:none}
+.hero .btn:hover{background:#f6d556}
+.cases{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+.cases span{border:1px solid rgba(255,255,255,.4);border-radius:6px;padding:4px 12px;font-size:14px}
+.section{max-width:960px;margin:0 auto;padding:54px 20px 10px}
+.section>h2{font-size:26px;margin-bottom:6px}
+.lead{color:var(--muted);max-width:620px;margin-bottom:24px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+.step{background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:10px;padding:20px}
+.step .no{font-size:13px;color:var(--muted);letter-spacing:.6px;text-transform:uppercase;margin-bottom:4px}
+.step h3{font-size:18px}
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.topic{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.topic h3{font-size:16px;margin-bottom:4px}
+.topic p{font-size:15px;color:var(--muted);margin:0}
+.example{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px 24px;margin-top:18px}
+.example .sentence{font-size:22px;margin:0 0 10px}
+.example p{margin:0;font-size:15px}
+#oefenen{scroll-margin-top:70px}
+#oefenen .wrap{padding:0 20px;max-width:960px}
+footer{max-width:960px;margin:0 auto;padding:36px 20px 50px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in"><div class="brand">Fall für Fall</div><div class="sub"></div>
+<nav class="nav" aria-label="Navigatie"><a href="#uitleg">Zo werkt het</a><a href="#inhoud">Wat oefen je</a><a href="#oefenen">Oefenen</a><button type="button" id="btnSheet">Spiekbrief</button></nav></div></header>
+
+<section class="hero"><div class="hero-in">
+<h1>Duitse naamvallen oefenen in echte zinnen</h1>
+<p>Nominativ, Akkusativ, Dativ en Genitiv, met voorzetsels en werkwoorden die een vaste naamval vragen. Na elk antwoord lees je waarom het juist of fout is.</p>
+<a class="btn" href="#oefenen">Begin met oefenen</a>
+<div class="cases" aria-hidden="true"><span>Nominativ</span><span>Akkusativ</span><span>Dativ</span><span>Genitiv</span></div>
+</div></section>
+
+<section class="section" id="uitleg"><h2>Zo werkt het</h2>
+<p class="lead">Een ronde duurt enkele minuten. Je bepaalt zelf wat je oefent en hoe moeilijk het is.</p>
+<div class="steps">
+<div class="step"><div class="no">Stap 1</div><h3>Stel je ronde samen</h3><p>Kies de oefenvorm, het niveau, de onderwerpen en het aantal vragen. Tijdsdruk is optioneel.</p></div>
+<div class="step"><div class="no">Stap 2</div><h3>Beantwoord de zin</h3><p>Kies de juiste vorm voor het gat, of benoem de naamval van het gemarkeerde deel. Een hint kost 3 punten.</p></div>
+<div class="step"><div class="no">Stap 3</div><h3>Lees de uitleg</h3><p>Je ziet meteen waarom het antwoord juist is, en bij een fout ook wat je gekozen vorm eigenlijk is.</p></div>
+</div>
+<div class="example" lang="de"><div class="sentence">Ich hänge das Bild an <mark>die Wand</mark>.</div>
+<p lang="nl"><strong>Voorbeeld van de uitleg.</strong> "An" is een wisselvoorzetsel. Je brengt het bild ergens naartoe ("wohin?"), dus Akkusativ. "Die Wand" is vrouwelijk en de Akkusativ vrouwelijk is "die".</p></div>
+</section>
+
+<section class="section" id="inhoud"><h2>Wat oefen je</h2>
+<p class="lead">Vijf onderwerpen met samen 89 zinnen, verdeeld over drie niveaus.</p>
+<div class="topics">
+<div class="topic"><h3>Voorzetsels</h3><p>Voorzetsels met vaste naamval: durch, für, mit, nach, seit, während, wegen en meer.</p></div>
+<div class="topic"><h3>Werkwoorden</h3><p>Werkwoorden die de Dativ, Akkusativ of Genitiv vragen, zoals helfen, besuchen en gedenken.</p></div>
+<div class="topic"><h3>Wisselvoorzetsels</h3><p>Plaats (wo?) of richting (wohin?), en vaste combinaties zoals warten auf.</p></div>
+<div class="topic"><h3>Zinsdelen</h3><p>Onderwerp, lijdend voorwerp en meewerkend voorwerp herkennen in de zin.</p></div>
+<div class="topic"><h3>Genitiv</h3><p>Bezit en bepaling, met de uitgangen -s en -es bij mannelijke en onzijdige woorden.</p></div>
+</div></section>
+
+<section class="section" id="oefenen"><h2>Oefenen</h2>
+<p class="lead">Je score wordt niet bewaard. Elke ronde begint opnieuw.</p>
+<div class="wrap" id="stage" style="padding:0"></div></section>
+
+<footer>Fall für Fall is een oefenhulp bij de les. Geen account nodig. Na een ronde kan je enkel je fouten opnieuw oefenen.</footer>
+
+<div id="modal" hidden role="dialog" aria-modal="true" aria-label="Spiekbrief"><div class="sheet" id="sheet"></div></div>
+<script>
+const GEN_NAME = { m: 'mannelijk', f: 'vrouwelijk', n: 'onzijdig', p: 'meervoud' };
+const CASE_NAME = { N: 'Nominativ', A: 'Akkusativ', D: 'Dativ', G: 'Genitiv' };
+
+// Vormentabel: elke vorm met de combinaties naamval + geslacht/getal waarvoor ze kan dienen
+const FORMS = {
+  der: ['Nm', 'Df', 'Gf', 'Gp'],
+  die: ['Nf', 'Af', 'Np', 'Ap'],
+  das: ['Nn', 'An'],
+  den: ['Am', 'Dp'],
+  dem: ['Dm', 'Dn'],
+  des: ['Gm', 'Gn'],
+  ein: ['Nm', 'Nn', 'An'],
+  eine: ['Nf', 'Af'],
+  einen: ['Am'],
+  einem: ['Dm', 'Dn'],
+  einer: ['Df', 'Gf'],
+  eines: ['Gm', 'Gn']
+};
+['mein', 'dein', 'sein', 'ihr', 'unser', 'kein'].forEach(function (s) {
+  FORMS[s] = ['Nm', 'Nn', 'An'];
+  FORMS[s + 'e'] = ['Nf', 'Af', 'Np', 'Ap'];
+  FORMS[s + 'en'] = ['Am', 'Dp'];
+  FORMS[s + 'em'] = ['Dm', 'Dn'];
+  FORMS[s + 'er'] = ['Df', 'Gf', 'Gp'];
+  FORMS[s + 'es'] = ['Gm', 'Gn'];
+});
+
+// Persoonlijke voornaamwoorden
+const PRON = {
+  ich: { c: ['N'], t: 'Nominativ van "ich"' },
+  mich: { c: ['A'], t: 'Akkusativ van "ich"' },
+  mir: { c: ['D'], t: 'Dativ van "ich"' },
+  meiner: { c: ['G'], t: 'Genitiv van "ich" (komt bijna nooit voor)' },
+  du: { c: ['N'], t: 'Nominativ van "du"' },
+  dich: { c: ['A'], t: 'Akkusativ van "du"' },
+  dir: { c: ['D'], t: 'Dativ van "du"' },
+  deiner: { c: ['G'], t: 'Genitiv van "du" (komt bijna nooit voor)' },
+  er: { c: ['N'], t: 'Nominativ van "er"' },
+  ihn: { c: ['A'], t: 'Akkusativ van "er"' },
+  ihm: { c: ['D'], t: 'Dativ van "er" en "es"' },
+  sie: { c: ['N', 'A'], t: 'Nominativ of Akkusativ van "sie" (zij, enkelvoud of meervoud)' },
+  ihr: { c: ['D', 'N'], t: 'Dativ van "sie" (enkelvoud) of Nominativ van "ihr" (jullie)' },
+  ihnen: { c: ['D'], t: 'Dativ van "sie" (meervoud)' }
+};
+
+function explainWrong(it, choice) {
+  if (it.ob && it.ob[choice]) return it.ob[choice];
+  const key = choice.split(' ')[0].toLowerCase();
+  const cn = CASE_NAME[it.c];
+  if (it.p) {
+    const e = PRON[key];
+    if (!e) return '';
+    if (e.c.indexOf(it.c) >= 0) return '"' + choice + '" is wel ' + cn + ', maar hoort bij een andere persoon of een ander getal.';
+    return '"' + choice + '" is ' + e.t + '. Hier heb je de ' + cn + ' nodig.';
+  }
+  const poss = FORMS[key];
+  if (!poss) return '';
+  const desc = poss.map(function (x) { return CASE_NAME[x[0]] + ' ' + GEN_NAME[x[1]]; }).join(' of ');
+  const same = poss.filter(function (x) { return x[0] === it.c; });
+  if (same.length) {
+    return '"' + choice + '" is ' + desc + '. Dat is wel de ' + cn + ', maar hier is het woord ' + GEN_NAME[it.g] + '.';
+  }
+  return '"' + choice + '" is ' + desc + '. Hier heb je de ' + cn + ' nodig.';
+}
+
+
+// I(categorie, sleutelwoord, zin, antwoord, opties, naamval, geslacht, niveau, uitleg, extra)
+// categorieen: vz voorzetsels, wv werkwoorden, wissel wisselvoorzetsels, rol zinsdelen, gen Genitiv
+// geslacht: m, f, n, p (meervoud); null bij persoonlijke voornaamwoorden (extra.p = 1)
+const I = function (k, key, s, a, o, c, g, lv, r, extra) {
+  return Object.assign({ k: k, key: key, s: s, a: a, o: o, c: c, g: g, lv: lv, r: r }, extra || {});
+};
+const FIG = { h: 'Dit is een vaste combinatie van werkwoord en voorzetsel. Welke naamval hoort daarbij?' };
+
+const ITEMS = [
+  // ---------- Voorzetsels met vaste naamval ----------
+  I('vz', 'durch', 'Wir gehen am Sonntag durch ___ Park.', 'den', ['den', 'dem', 'der', 'des'], 'A', 'm', 1,
+    '"Durch" staat altijd met de Akkusativ. "Der Park" is mannelijk en de Akkusativ mannelijk is "den".'),
+  I('vz', 'für', 'Das Geschenk ist für ___ Mutter.', 'meine', ['meine', 'meiner', 'meinen', 'meines'], 'A', 'f', 1,
+    '"Für" staat altijd met de Akkusativ. Vrouwelijke woorden veranderen niet tussen Nominativ en Akkusativ, dus: "meine Mutter".'),
+  I('vz', 'seit', 'Er wohnt seit ___ Jahr in Gent.', 'einem', ['einem', 'einen', 'ein', 'eines'], 'D', 'n', 1,
+    '"Seit" staat altijd met de Dativ. "Das Jahr" is onzijdig en de Dativ onzijdig is "einem".'),
+  I('vz', 'bei', 'Sie arbeitet bei ___ Firma in Brüssel.', 'einer', ['einer', 'eine', 'einem', 'eines'], 'D', 'f', 1,
+    '"Bei" staat altijd met de Dativ. "Die Firma" is vrouwelijk en de Dativ vrouwelijk is "einer".'),
+  I('vz', 'ohne', 'Sie verlässt das Haus nie ohne ___ Handy.', 'das', ['das', 'dem', 'des', 'den'], 'A', 'n', 1,
+    '"Ohne" staat altijd met de Akkusativ. Bij onzijdige woorden is de Akkusativ gelijk aan de Nominativ: "das Handy".'),
+  I('vz', 'nach', 'Nach ___ Unterricht gehen wir in die Kantine.', 'dem', ['dem', 'den', 'des', 'der'], 'D', 'm', 1,
+    '"Nach" staat altijd met de Dativ. "Der Unterricht" is mannelijk en de Dativ mannelijk is "dem".'),
+  I('vz', 'zu', 'Ich muss morgen zu ___ Arzt.', 'dem', ['dem', 'den', 'der', 'des'], 'D', 'm', 1,
+    '"Zu" staat altijd met de Dativ. "Der Arzt" is mannelijk en de Dativ mannelijk is "dem". In de gesproken taal wordt "zu dem" meestal "zum".'),
+  I('vz', 'aus', 'Er schaut aus ___ Fenster.', 'dem', ['dem', 'das', 'den', 'des'], 'D', 'n', 1,
+    '"Aus" staat altijd met de Dativ. "Das Fenster" is onzijdig en de Dativ onzijdig is "dem".'),
+  I('vz', 'aus', 'Sie kommt gerade aus ___ Küche.', 'der', ['der', 'die', 'den', 'dem'], 'D', 'f', 1,
+    '"Aus" staat altijd met de Dativ. "Die Küche" is vrouwelijk en de Dativ vrouwelijk is "der".'),
+  I('vz', 'ohne', 'Sie fährt nie ohne ___ Kinder in Urlaub.', 'ihre', ['ihre', 'ihren', 'ihrer', 'ihres'], 'A', 'p', 1,
+    '"Ohne" staat altijd met de Akkusativ. In het meervoud is de Akkusativ gelijk aan de Nominativ: "ihre Kinder". "Ihren" zou Dativ meervoud zijn.'),
+  I('vz', 'mit', 'Sie kommt mit ___ Freundin zur Party.', 'ihrer', ['ihrer', 'ihre', 'ihren', 'ihres'], 'D', 'f', 2,
+    '"Mit" staat altijd met de Dativ. "Die Freundin" is vrouwelijk en bij vrouwelijke woorden eindigt het bezittelijk voornaamwoord in de Dativ op -er: "ihrer".'),
+  I('vz', 'von', 'Das Paket kommt von ___ Schwester.', 'meiner', ['meiner', 'meine', 'meinen', 'meines'], 'D', 'f', 2,
+    '"Von" staat altijd met de Dativ. "Die Schwester" is vrouwelijk en de Dativ vrouwelijk is "meiner".'),
+  I('vz', 'gegen', 'Das Auto ist gegen ___ Baum gefahren.', 'einen', ['einen', 'einem', 'ein', 'eines'], 'A', 'm', 2,
+    '"Gegen" staat altijd met de Akkusativ. "Der Baum" is mannelijk en de Akkusativ mannelijk is "einen".'),
+  I('vz', 'um', 'Das Café liegt gleich um ___ Ecke.', 'die', ['die', 'der', 'dem', 'den'], 'A', 'f', 2,
+    '"Um" staat altijd met de Akkusativ. "Die Ecke" is vrouwelijk en de Akkusativ vrouwelijk is "die".'),
+  I('vz', 'außer', 'Außer ___ Lehrer kennt niemand das Passwort.', 'meinem', ['meinem', 'meinen', 'meines', 'meiner'], 'D', 'm', 2,
+    '"Außer" staat altijd met de Dativ. "Der Lehrer" is mannelijk en de Dativ mannelijk is "meinem".'),
+  I('vz', 'mit', 'Mit ___ Kindern spielt er jeden Samstag Fußball.', 'den', ['den', 'die', 'dem', 'der'], 'D', 'p', 2,
+    '"Mit" staat altijd met de Dativ. In de Dativ meervoud is het lidwoord "den" en het zelfstandig naamwoord krijgt een -n: "Kinder" wordt "Kindern".'),
+  I('vz', 'von', 'Das ist das Auto von ___ Lehrer.', 'dem', ['dem', 'den', 'des', 'der'], 'D', 'm', 2,
+    '"Von" staat altijd met de Dativ. In de gesproken taal vervang je een Genitiv vaak door "von" + Dativ: "das Auto von dem Lehrer", meestal "vom Lehrer".'),
+  I('vz', 'während', 'Während ___ Pause ruft sie ihren Mann an.', 'der', ['der', 'die', 'dem', 'den'], 'G', 'f', 2,
+    '"Während" staat met de Genitiv. "Die Pause" is vrouwelijk en de Genitiv vrouwelijk is "der".'),
+  I('vz', 'wegen', 'Wegen ___ Regens bleiben wir zu Hause.', 'des', ['des', 'dem', 'den', 'der'], 'G', 'm', 2,
+    '"Wegen" staat in de standaardtaal met de Genitiv. Mannelijke en onzijdige woorden krijgen in de Genitiv ook een -s of -es: "des Regens". In de omgangstaal hoor je ook "wegen" + Dativ, maar dat is niet de norm.'),
+  I('vz', 'trotz', 'Trotz ___ Kälte geht er jeden Morgen joggen.', 'der', ['der', 'die', 'dem', 'den'], 'G', 'f', 2,
+    '"Trotz" staat met de Genitiv. "Die Kälte" is vrouwelijk en de Genitiv vrouwelijk is "der".'),
+  I('vz', 'statt', 'Statt ___ Kaffees nehme ich einen Tee.', 'des', ['des', 'dem', 'den', 'der'], 'G', 'm', 2,
+    '"Statt" (of "anstatt") staat met de Genitiv. "Der Kaffee" is mannelijk: "des Kaffees", met -s op het zelfstandig naamwoord.'),
+  I('vz', 'innerhalb', 'Innerhalb ___ Woche muss die Aufgabe abgegeben werden.', 'einer', ['einer', 'eine', 'einem', 'eines'], 'G', 'f', 3,
+    '"Innerhalb" en "außerhalb" staan met de Genitiv. "Die Woche" is vrouwelijk en de Genitiv vrouwelijk is "einer".'),
+
+  // ---------- Werkwoorden met vaste naamval ----------
+  I('wv', 'helfen', 'Kannst du ___ bitte helfen?', 'mir', ['mir', 'mich', 'ich', 'meiner'], 'D', null, 1,
+    '"Helfen" staat met de Dativ: de persoon die je helpt, is het meewerkend voorwerp. In het Nederlands voel je dat niet, dus leer "helfen" als Dativ-werkwoord.', { p: 1 }),
+  I('wv', 'danken', 'Meine Kollegin hat mir geholfen. Ich danke ___ sehr.', 'ihr', ['ihr', 'sie', 'ihn', 'ihnen'], 'D', null, 2,
+    '"Danken" staat met de Dativ. Je collega is een vrouw (enkelvoud), dus "ihr". "Sie" zou Akkusativ zijn.',
+    { p: 1, ob: { ihnen: '"Ihnen" is wel Dativ, maar meervoud. Hier gaat het om één collega, dus "ihr".' } }),
+  I('wv', 'gehören', 'Das Fahrrad gehört ___ Bruder.', 'meinem', ['meinem', 'meinen', 'mein', 'meines'], 'D', 'm', 1,
+    '"Gehören" staat met de Dativ: de eigenaar is het meewerkend voorwerp. "Der Bruder" is mannelijk en de Dativ mannelijk is "meinem".'),
+  I('wv', 'gefallen', 'Der Film hat ___ Kindern gut gefallen.', 'den', ['den', 'die', 'dem', 'der'], 'D', 'p', 2,
+    '"Gefallen" staat met de Dativ: wie iets mooi vindt, staat in de Dativ. De Dativ meervoud is "den", en "Kinder" krijgt een -n: "den Kindern".'),
+  I('wv', 'besuchen', 'Ich besuche morgen ___ Großmutter.', 'meine', ['meine', 'meiner', 'meinen', 'meines'], 'A', 'f', 1,
+    '"Besuchen" staat met de Akkusativ: wie je bezoekt, is het lijdend voorwerp. Bij vrouwelijke woorden is de Akkusativ gelijk aan de Nominativ: "meine Großmutter".'),
+  I('wv', 'kennen', 'Kennst du ___ Mann dort drüben?', 'den', ['den', 'dem', 'der', 'des'], 'A', 'm', 1,
+    '"Kennen" staat met de Akkusativ. "Der Mann" is mannelijk en de Akkusativ mannelijk is "den".'),
+  I('wv', 'brauchen', 'Wir brauchen dringend ___ Computer.', 'einen', ['einen', 'einem', 'ein', 'eines'], 'A', 'm', 1,
+    '"Brauchen" staat met de Akkusativ. "Der Computer" is mannelijk en de Akkusativ mannelijk is "einen".'),
+  I('wv', 'antworten', 'Er antwortet ___ Chef sofort.', 'seinem', ['seinem', 'seinen', 'sein', 'seines'], 'D', 'm', 2,
+    '"Antworten" staat met de Dativ voor de persoon aan wie je antwoordt. Op een vraag antwoord je met "auf" + Akkusativ: "auf die Frage antworten".'),
+  I('wv', 'folgen', 'Der Hund folgt ___ Frau durch die Stadt.', 'der', ['der', 'die', 'den', 'dem'], 'D', 'f', 2,
+    '"Folgen" staat met de Dativ. "Die Frau" is vrouwelijk en de Dativ vrouwelijk is "der".'),
+  I('wv', 'gratulieren', 'Wir gratulieren ___ Kollegin zum Geburtstag.', 'unserer', ['unserer', 'unsere', 'unseren', 'unseres'], 'D', 'f', 2,
+    '"Gratulieren" staat met de Dativ. "Die Kollegin" is vrouwelijk en de Dativ vrouwelijk eindigt op -er: "unserer".'),
+  I('wv', 'passen', 'Mein Sohn wird groß. Die Hose passt ___ nicht mehr.', 'ihm', ['ihm', 'ihn', 'er', 'ihnen'], 'D', null, 2,
+    '"Passen" staat met de Dativ: de broek past "wem?". Je zoon is mannelijk enkelvoud, dus "ihm".',
+    { p: 1, ob: { ihnen: '"Ihnen" is wel Dativ, maar meervoud. Hier gaat het om één zoon, dus "ihm".' } }),
+  I('wv', 'vermissen', 'Mein Freund ist im Ausland. Ich vermisse ___ sehr.', 'ihn', ['ihn', 'ihm', 'er', 'ihnen'], 'A', null, 2,
+    '"Vermissen" staat met de Akkusativ, wat je misschien niet verwacht. Je vriend is mannelijk, dus "ihn".', { p: 1 }),
+  I('wv', 'anrufen', 'Anna wartet auf deinen Anruf. Hast du ___ schon angerufen?', 'sie', ['sie', 'ihr', 'ihn', 'ihnen'], 'A', null, 2,
+    '"Anrufen" staat met de Akkusativ: je belt iemand op. Anna is vrouwelijk enkelvoud, dus "sie". "Ihr" zou Dativ zijn.',
+    { p: 1, ob: { ihn: '"Ihn" is wel Akkusativ, maar mannelijk. Anna is een vrouw, dus "sie".' } }),
+  I('wv', 'einladen', 'Wir laden ___ Freunde zum Essen ein.', 'unsere', ['unsere', 'unseren', 'unserer', 'unseres'], 'A', 'p', 2,
+    '"Einladen" staat met de Akkusativ. In het meervoud is de Akkusativ gelijk aan de Nominativ: "unsere Freunde".'),
+  I('wv', 'werden', 'Mein Bruder wird bestimmt ___ guter Arzt.', 'ein', ['ein', 'einen', 'einem', 'eines'], 'N', 'm', 2,
+    'Na "sein", "werden" en "bleiben" staat de Nominativ. "Arzt" is hier geen lijdend voorwerp, maar zegt wat je broer wordt. Daarom: "ein guter Arzt".'),
+  I('wv', 'gedenken', 'Wir gedenken ___ Opfer.', 'der', ['der', 'die', 'den', 'des'], 'G', 'p', 3,
+    '"Gedenken" is een van de weinige werkwoorden met de Genitiv (formele, vooral geschreven taal). De Genitiv meervoud is "der".'),
+  I('wv', 'bedürfen', 'Das bedarf ___ Erklärung.', 'keiner', ['keiner', 'keine', 'keinen', 'keinem'], 'G', 'f', 3,
+    '"Bedürfen" (nodig hebben, formeel) staat met de Genitiv. "Die Erklärung" is vrouwelijk en de Genitiv vrouwelijk is "keiner".'),
+  I('wv', 'sich bedienen', 'Er bediente sich ___ Tricks.', 'eines', ['eines', 'einen', 'einem', 'ein'], 'G', 'm', 3,
+    '"Sich bedienen" (gebruikmaken van, formeel) staat met de Genitiv. Mannelijk geeft "eines Tricks", met -s op het zelfstandig naamwoord.'),
+  I('wv', 'anklagen', 'Man klagte ihn ___ Diebstahls an.', 'des', ['des', 'dem', 'den', 'der'], 'G', 'm', 3,
+    'Bij "anklagen" staat de persoon in de Akkusativ (ihn) en het misdrijf in de Genitiv: "des Diebstahls". Dit hoort bij juridische, formele taal.'),
+  I('wv', 'leidtun', 'Es tut ___ leid.', 'mir', ['mir', 'mich', 'ich', 'meiner'], 'D', null, 1,
+    '"Leidtun" staat met de Dativ: "es tut mir leid". Dit is een vaste uitdrukking die je als geheel moet kennen.', { p: 1 }),
+  I('wv', 'gehen', 'Wie geht es ___?', 'dir', ['dir', 'dich', 'du', 'deiner'], 'D', null, 1,
+    'Bij "wie geht es ...?" staat de persoon in de Dativ: "wie geht es dir?" Net als bij "es tut mir leid" is dit een vaste uitdrukking.', { p: 1 }),
+
+  // ---------- Wisselvoorzetsels: wo? = Dativ, wohin? = Akkusativ ----------
+  I('wissel', 'an', 'Das Bild hängt an ___ Wand.', 'der', ['der', 'die', 'den', 'dem'], 'D', 'f', 1,
+    '"An" is een wisselvoorzetsel. Het bild hangt er al ("wo?"), dus Dativ. "Die Wand" is vrouwelijk en de Dativ vrouwelijk is "der".'),
+  I('wissel', 'an', 'Ich hänge das Bild an ___ Wand.', 'die', ['die', 'der', 'dem', 'den'], 'A', 'f', 1,
+    '"An" is een wisselvoorzetsel. Je brengt het bild ergens naartoe ("wohin?"), dus Akkusativ. "Die Wand" is vrouwelijk en de Akkusativ vrouwelijk is "die".'),
+  I('wissel', 'auf', 'Die Katze sitzt auf ___ Sofa.', 'dem', ['dem', 'das', 'den', 'des'], 'D', 'n', 1,
+    '"Auf" is een wisselvoorzetsel. De kat zit er al ("wo?"), dus Dativ. "Das Sofa" is onzijdig en de Dativ onzijdig is "dem".'),
+  I('wissel', 'auf', 'Die Katze setzt sich auf ___ Sofa.', 'das', ['das', 'dem', 'den', 'des'], 'A', 'n', 1,
+    '"Auf" is een wisselvoorzetsel. Bij "setzen" gaat de kat naar een plek toe ("wohin?"), dus Akkusativ. "Das Sofa" is onzijdig: "das".'),
+  I('wissel', 'auf', 'Das Buch liegt auf ___ Tisch.', 'dem', ['dem', 'den', 'des', 'der'], 'D', 'm', 1,
+    '"Auf" is een wisselvoorzetsel. Bij "liegen" gaat het om een plaats ("wo?"), dus Dativ. "Der Tisch" is mannelijk en de Dativ mannelijk is "dem".'),
+  I('wissel', 'auf', 'Leg das Buch bitte auf ___ Tisch.', 'den', ['den', 'dem', 'des', 'der'], 'A', 'm', 1,
+    '"Auf" is een wisselvoorzetsel. Bij "legen" geef je het boek een nieuwe plaats ("wohin?"), dus Akkusativ. "Der Tisch" is mannelijk: "den".'),
+  I('wissel', 'vor', 'Mein Auto steht vor ___ Haus.', 'dem', ['dem', 'das', 'den', 'des'], 'D', 'n', 1,
+    '"Vor" is een wisselvoorzetsel. Bij "stehen" gaat het om een plaats ("wo?"), dus Dativ. "Das Haus" is onzijdig en de Dativ onzijdig is "dem".'),
+  I('wissel', 'in', 'Er stellt die Flasche in ___ Kühlschrank.', 'den', ['den', 'dem', 'des', 'der'], 'A', 'm', 1,
+    '"In" is een wisselvoorzetsel. Bij "stellen" gaat de fles ergens naartoe ("wohin?"), dus Akkusativ. "Der Kühlschrank" is mannelijk: "den".'),
+  I('wissel', 'in', 'Die Flasche steht in ___ Kühlschrank.', 'dem', ['dem', 'den', 'des', 'der'], 'D', 'm', 1,
+    '"In" is een wisselvoorzetsel. Bij "stehen" gaat het om een plaats ("wo?"), dus Dativ. "Der Kühlschrank" is mannelijk en de Dativ mannelijk is "dem".'),
+  I('wissel', 'in', 'Sie arbeitet in ___ Bibliothek.', 'der', ['der', 'die', 'den', 'dem'], 'D', 'f', 1,
+    '"In" is een wisselvoorzetsel. Bij "arbeiten" gaat het om de plaats waar je werkt ("wo?"), dus Dativ. "Die Bibliothek" is vrouwelijk en de Dativ vrouwelijk is "der".'),
+  I('wissel', 'unter', 'Die Schuhe liegen unter ___ Bett.', 'dem', ['dem', 'das', 'den', 'des'], 'D', 'n', 1,
+    '"Unter" is een wisselvoorzetsel. Bij "liegen" gaat het om een plaats ("wo?"), dus Dativ. "Das Bett" is onzijdig en de Dativ onzijdig is "dem".'),
+  I('wissel', 'unter', 'Sie legt die Schuhe unter ___ Bett.', 'das', ['das', 'dem', 'den', 'des'], 'A', 'n', 2,
+    '"Unter" is een wisselvoorzetsel. Bij "legen" krijgen de schoenen een nieuwe plaats ("wohin?"), dus Akkusativ. "Das Bett" is onzijdig: "das".'),
+  I('wissel', 'über', 'Über ___ Esstisch hängt eine Lampe.', 'dem', ['dem', 'den', 'des', 'der'], 'D', 'm', 1,
+    '"Über" is een wisselvoorzetsel. De lamp hangt er al ("wo?"), dus Dativ. "Der Esstisch" is mannelijk en de Dativ mannelijk is "dem".'),
+  I('wissel', 'über', 'Sie hängt eine Lampe über ___ Esstisch.', 'den', ['den', 'dem', 'des', 'der'], 'A', 'm', 2,
+    '"Über" is een wisselvoorzetsel. Ze brengt de lamp ergens naartoe ("wohin?"), dus Akkusativ. Let op: "hängen" met een voorwerp (iets ophangen) is een ander werkwoord dan "hängen" zonder voorwerp (hangen). "Der Esstisch" is mannelijk: "den".'),
+  I('wissel', 'zwischen', 'Das Café liegt zwischen ___ Bank und dem Supermarkt.', 'der', ['der', 'die', 'den', 'dem'], 'D', 'f', 1,
+    '"Zwischen" is een wisselvoorzetsel. Bij "liegen" gaat het om een plaats ("wo?"), dus Dativ. "Die Bank" is vrouwelijk en de Dativ vrouwelijk is "der".'),
+  I('wissel', 'zwischen', 'Sie legt den Brief zwischen ___ Seiten.', 'die', ['die', 'den', 'der', 'dem'], 'A', 'p', 2,
+    '"Zwischen" is een wisselvoorzetsel. Bij "legen" gaat de brief ergens naartoe ("wohin?"), dus Akkusativ. In het meervoud is de Akkusativ gelijk aan de Nominativ: "die Seiten".'),
+  I('wissel', 'hinter', 'Hinter ___ Haus gibt es einen Garten.', 'dem', ['dem', 'das', 'den', 'des'], 'D', 'n', 1,
+    '"Hinter" is een wisselvoorzetsel. "Es gibt" geeft een plaats aan ("wo?"), dus Dativ. "Das Haus" is onzijdig en de Dativ onzijdig is "dem".'),
+  I('wissel', 'neben', 'Neben ___ Schule gibt es einen Park.', 'der', ['der', 'die', 'den', 'dem'], 'D', 'f', 1,
+    '"Neben" is een wisselvoorzetsel. "Es gibt" geeft een plaats aan ("wo?"), dus Dativ. "Die Schule" is vrouwelijk en de Dativ vrouwelijk is "der".'),
+  I('wissel', 'neben', 'Stell den Stuhl bitte neben ___ Tür.', 'die', ['die', 'der', 'den', 'dem'], 'A', 'f', 1,
+    '"Neben" is een wisselvoorzetsel. Bij "stellen" verplaats je de stoel ("wohin?"), dus Akkusativ. "Die Tür" is vrouwelijk en de Akkusativ vrouwelijk is "die".'),
+  I('wissel', 'an', 'Sie steht an ___ Haltestelle und wartet.', 'der', ['der', 'die', 'den', 'dem'], 'D', 'f', 1,
+    '"An" is een wisselvoorzetsel. Bij "stehen" gaat het om een plaats ("wo?"), dus Dativ. "Die Haltestelle" is vrouwelijk en de Dativ vrouwelijk is "der".'),
+  I('wissel', 'warten auf', 'Wir warten seit zehn Minuten auf ___ Bus.', 'den', ['den', 'dem', 'des', 'der'], 'A', 'm', 2,
+    '"Warten" gaat altijd samen met "auf" + Akkusativ ("auf etwas warten"). Het gaat hier niet om plaats of richting: je leert de combinatie. "Der Bus" is mannelijk: "den".', FIG),
+  I('wissel', 'über', 'Wir sprechen über ___ Problem.', 'das', ['das', 'dem', 'den', 'des'], 'A', 'n', 2,
+    '"Über" in de betekenis "over" (een onderwerp) staat altijd met de Akkusativ. "Das Problem" is onzijdig: "das".', FIG),
+  I('wissel', 'denken an', 'Ich denke oft an ___ Urlaub.', 'den', ['den', 'dem', 'des', 'der'], 'A', 'm', 3,
+    '"Denken an" is een vaste combinatie met de Akkusativ ("an etwas denken"). "Der Urlaub" is mannelijk: "den".', FIG),
+  I('wissel', 'Angst haben vor', 'Er hat Angst vor ___ Hund.', 'dem', ['dem', 'den', 'des', 'der'], 'D', 'm', 3,
+    '"Angst haben vor" is een vaste combinatie met de Dativ ("vor etwas Angst haben"). "Der Hund" is mannelijk en de Dativ mannelijk is "dem".', FIG),
+  I('wissel', 'sich freuen auf', 'Er freut sich auf ___ Wochenende.', 'das', ['das', 'dem', 'den', 'des'], 'A', 'n', 3,
+    '"Sich freuen auf" (uitkijken naar iets in de toekomst) staat met de Akkusativ. "Das Wochenende" is onzijdig: "das". Voor iets wat nu gebeurt of net gebeurd is, gebruik je "sich freuen über" + Akkusativ.', FIG),
+  I('wissel', 'sich ärgern über', 'Ich ärgere mich über ___ Lärm.', 'den', ['den', 'dem', 'des', 'der'], 'A', 'm', 3,
+    '"Sich ärgern über" staat met de Akkusativ. "Der Lärm" is mannelijk: "den".', FIG),
+
+  // ---------- Zinsdelen: wie doet wat, wie krijgt wat ----------
+  I('rol', null, 'Gestern hat ___ Hund den Postboten gebissen.', 'der', ['der', 'den', 'dem', 'des'], 'N', 'm', 1,
+    'Zoek eerst wie de handeling uitvoert: dat is het onderwerp en het staat in de Nominativ. "Den Postboten" staat al in de Akkusativ (lijdend voorwerp), dus "Hund" is het onderwerp: "der Hund".'),
+  I('rol', null, 'Die Cursistin liest ___ Text.', 'den', ['den', 'dem', 'der', 'des'], 'A', 'm', 1,
+    'Wat wordt er gelezen? Dat is het lijdend voorwerp en het staat in de Akkusativ. "Der Text" is mannelijk: "den Text".'),
+  I('rol', null, 'Der Chef gibt ___ Mitarbeiterin die Schlüssel.', 'der', ['der', 'die', 'den', 'dem'], 'D', 'f', 1,
+    '"Die Schlüssel" is het lijdend voorwerp (Akkusativ). Wie ze krijgt, is het meewerkend voorwerp en staat in de Dativ. "Die Mitarbeiterin" is vrouwelijk: "der Mitarbeiterin".'),
+  I('rol', null, 'Ich schenke ___ Vater ein Buch.', 'meinem', ['meinem', 'meinen', 'mein', 'meines'], 'D', 'm', 1,
+    '"Ein Buch" is het lijdend voorwerp (Akkusativ). Wie het krijgt, is het meewerkend voorwerp in de Dativ. "Der Vater" is mannelijk: "meinem Vater".'),
+  I('rol', null, 'Die Mutter liest ___ Kind eine Geschichte vor.', 'dem', ['dem', 'das', 'den', 'des'], 'D', 'n', 1,
+    '"Eine Geschichte" is het lijdend voorwerp (Akkusativ). Het kind aan wie ze voorleest, is het meewerkend voorwerp in de Dativ. "Das Kind" is onzijdig: "dem Kind".'),
+  I('rol', null, 'Der Hund beißt ___ Briefträger.', 'den', ['den', 'dem', 'der', 'des'], 'A', 'm', 1,
+    'Het onderwerp is "der Hund". Wie er gebeten wordt, is het lijdend voorwerp en staat in de Akkusativ. "Der Briefträger" is mannelijk: "den".'),
+  I('rol', 'fragen', 'Die Touristin fragt ___ Mann nach dem Weg.', 'den', ['den', 'dem', 'der', 'des'], 'A', 'm', 2,
+    '"Fragen" staat met de Akkusativ, ook al zeg je in het Nederlands "vragen aan". "Der Mann" is mannelijk: "den".'),
+  I('rol', null, 'Meine Eltern warten schon. Ich zeige ___ den Weg.', 'ihnen', ['ihnen', 'sie', 'ihm', 'ihr'], 'D', null, 2,
+    '"Den Weg" is het lijdend voorwerp (Akkusativ). Wie je de weg toont, staat in de Dativ. Je ouders zijn meervoud: "ihnen".',
+    { p: 1, ob: {
+      ihm: '"Ihm" is wel Dativ, maar enkelvoud (hij). Je ouders zijn meervoud, dus "ihnen".',
+      ihr: '"Ihr" is wel Dativ, maar enkelvoud en vrouwelijk. Je ouders zijn meervoud, dus "ihnen".' } }),
+  I('rol', null, 'Der Opa schenkt ___ Enkelkindern Schokolade.', 'den', ['den', 'die', 'dem', 'der'], 'D', 'p', 2,
+    '"Schokolade" is het lijdend voorwerp. De kleinkinderen die ze krijgen, zijn het meewerkend voorwerp in de Dativ. De Dativ meervoud is "den", met -n op het zelfstandig naamwoord.'),
+  I('rol', null, 'Er erzählt ___ Freunden eine Geschichte.', 'seinen', ['seinen', 'seine', 'seiner', 'seines'], 'D', 'p', 2,
+    '"Eine Geschichte" is het lijdend voorwerp (Akkusativ). Wie ze hoort, staat in de Dativ. De Dativ meervoud eindigt op -en: "seinen Freunden".'),
+  I('rol', null, 'Ich wasche ___ die Hände.', 'mir', ['mir', 'mich', 'ich', 'meiner'], 'D', null, 3,
+    '"Die Hände" is het lijdend voorwerp (Akkusativ). Als je iets met je eigen lichaamsdeel doet, staat "ik" in de Dativ: "ich wasche mir die Hände". "Mich" zou betekenen dat je jezelf wast.', { p: 1 }),
+  I('rol', null, 'Gestern haben ___ Kinder den ganzen Tag gespielt.', 'die', ['die', 'den', 'der', 'dem'], 'N', 'p', 1,
+    'Wie speelt er? Dat is het onderwerp en het staat in de Nominativ. De Nominativ meervoud is "die Kinder".'),
+
+  // ---------- Genitiv: bezit en bepaling ----------
+  I('gen', null, 'Das ist das Auto ___.', 'des Lehrers', ['des Lehrers', 'des Lehrer', 'der Lehrer', 'dem Lehrer'], 'G', 'm', 1,
+    'Bezit druk je uit met de Genitiv ("wiens auto?"). "Der Lehrer" is mannelijk: de Genitiv is "des" én het zelfstandig naamwoord krijgt een -s: "des Lehrers".',
+    { ob: { 'des Lehrer': 'Het lidwoord "des" klopt, maar bij mannelijke woorden krijgt het zelfstandig naamwoord in de Genitiv ook een -s: "des Lehrers".' } }),
+  I('gen', null, 'Das Dach ___ Hauses ist rot.', 'des', ['des', 'dem', 'das', 'der'], 'G', 'n', 1,
+    'Bezit of afhankelijkheid druk je uit met de Genitiv. "Das Haus" is onzijdig: "des Hauses". Bij woorden van één lettergreep is de uitgang -es gebruikelijk.'),
+  I('gen', null, 'Das ist das Auto ___ Mutter.', 'meiner', ['meiner', 'meine', 'meinen', 'meines'], 'G', 'f', 2,
+    'Bezit druk je uit met de Genitiv ("wiens auto?"). "Die Mutter" is vrouwelijk en de Genitiv vrouwelijk is "meiner". Het zelfstandig naamwoord krijgt hier geen extra uitgang.'),
+  I('gen', null, 'Die Meinung ___ Freunde ist mir wichtig.', 'meiner', ['meiner', 'meine', 'meinen', 'meines'], 'G', 'p', 2,
+    '"Wiens mening?" Dat is de Genitiv. De Genitiv meervoud eindigt op -er: "meiner Freunde".'),
+  I('gen', null, 'Die Hobbys ___ Kinder sind sehr verschieden.', 'der', ['der', 'die', 'den', 'des'], 'G', 'p', 2,
+    '"Wiens hobbys?" Dat is de Genitiv. De Genitiv meervoud is "der": "der Kinder".'),
+  I('gen', null, 'Der Name ___ Straße ist mir entfallen.', 'der', ['der', 'die', 'den', 'dem'], 'G', 'f', 2,
+    '"De naam van welke straat?" Dat is de Genitiv. "Die Straße" is vrouwelijk en de Genitiv vrouwelijk is "der".'),
+  I('gen', null, 'Der Preis ___ Tickets ist gestiegen.', 'des', ['des', 'dem', 'das', 'den'], 'G', 'n', 2,
+    '"De prijs van wat?" Dat is de Genitiv. "Das Ticket" is onzijdig: "des Tickets", met -s op het zelfstandig naamwoord.'),
+  I('gen', null, 'Der Beginn ___ Unterrichts ist um acht Uhr.', 'des', ['des', 'dem', 'den', 'der'], 'G', 'm', 2,
+    '"Het begin van wat?" Dat is de Genitiv. "Der Unterricht" is mannelijk: "des Unterrichts", met -s op het zelfstandig naamwoord.')
+];
+
+
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); };
+  var stage = $('#stage');
+  var CATS = { vz: 'Voorzetsels', wv: 'Werkwoorden', wissel: 'Wisselvoorzetsels', rol: 'Zinsdelen', gen: 'Genitiv' };
+  var CASES = [['N', 'Nominativ', 'wer? was?'], ['A', 'Akkusativ', 'wen? was?'], ['D', 'Dativ', 'wem?'], ['G', 'Genitiv', 'wessen?']];
+  var SECS = 20;
+  var cfg = { mode: 'mix', cats: Object.keys(CATS), lv: 2, n: 15, timer: false };
+  var S = null;
+  function scrollGame() { var g = document.getElementById('oefenen'); if (g && g.scrollIntoView) g.scrollIntoView(); else window.scrollTo(0, 0); }
+
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function fmt(s) { return esc(s).replace(/"([^"]+)"/g, '<em class="de">$1</em>'); }
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function pool() { return ITEMS.filter(function (it) { return cfg.cats.indexOf(it.k) >= 0 && it.lv <= cfg.lv; }); }
+
+  // Het antwoord met eventueel het woord erna (lidwoord + zelfstandig naamwoord)
+  function parts(it) {
+    var seg = it.s.split('___');
+    var before = seg[0], after = seg[1], hl = it.a;
+    if (!it.p && it.a.indexOf(' ') < 0) {
+      var m = after.match(/^(\s*)([A-Za-zÄÖÜäöüß]+)/);
+      if (m) { hl = it.a + m[1] + m[2]; after = after.slice(m[0].length); }
+    }
+    return { before: before, hl: hl, after: after };
+  }
+
+  function hintFor(it) {
+    if (it.h) return it.h;
+    switch (it.k) {
+      case 'vz': return 'Kijk naar het voorzetsel "' + it.key + '". Welke naamval volgt altijd op dit voorzetsel?';
+      case 'wv': return 'Kijk naar het werkwoord "' + it.key + '". Welke naamval vraagt dit werkwoord?';
+      case 'wissel': return '"' + it.key + '" is een wisselvoorzetsel. Gaat het om een plaats waar iets is (wo?) of om een richting waarheen iets gaat (wohin?)?';
+      case 'rol': return it.key ? 'Kijk naar het werkwoord "' + it.key + '". Welke naamval vraagt het voor de persoon of zaak waar het om gaat?'
+        : 'Wie voert de handeling uit (Nominativ)? Wat ondergaat ze (Akkusativ)? Wie krijgt of ontvangt iets (Dativ)?';
+      default: return 'Zoek het woord waar dit deel bij hoort. Beantwoordt het de vraag "van wie?" of "van wat?" Dan is het de Genitiv.';
+    }
+  }
+
+  /* ---------- Startscherm ---------- */
+  function showStart() {
+    clearTimer();
+    var catBoxes = Object.keys(CATS).map(function (k) {
+      return '<label class="choice"><input type="checkbox" name="cat" value="' + k + '"' + (cfg.cats.indexOf(k) >= 0 ? ' checked' : '') + '>' + CATS[k] + '</label>';
+    }).join('');
+    function radio(name, val, label, sub, cur) {
+      return '<label class="choice"><input type="radio" name="' + name + '" value="' + val + '"' + (String(cur) === String(val) ? ' checked' : '') + '>' + label + (sub ? '<small>' + sub + '</small>' : '') + '</label>';
+    }
+    stage.innerHTML =
+      '<section class="card"><h1>Naamvallen in context</h1>' +
+      '<p>Je krijgt zinnen waarin je de juiste vorm kiest of de naamval benoemt. Na elk antwoord lees je meteen waarom het juist of fout is. Een goede reeks levert bonuspunten op.</p>' +
+      '<div class="grid2"><div>' +
+      '<fieldset><legend>Oefenvorm</legend>' +
+      radio('mode', 'mix', 'Gemengd', 'Afwisselend aanvullen en benoemen', cfg.mode) +
+      radio('mode', 'fill', 'De juiste vorm kiezen', 'Kies het ontbrekende lidwoord of voornaamwoord', cfg.mode) +
+      radio('mode', 'case', 'De naamval benoemen', 'Welke naamval heeft het gemarkeerde deel?', cfg.mode) +
+      '</fieldset>' +
+      '<fieldset><legend>Niveau</legend>' +
+      radio('lv', 1, 'Basis', 'Korte zinnen met de gangbaarste voorzetsels en werkwoorden', cfg.lv) +
+      radio('lv', 2, 'Gevorderd', 'Ook meervoud, Genitiv-voorzetsels en meer werkwoorden', cfg.lv) +
+      radio('lv', 3, 'Uitdaging', 'Ook formele Genitiv-werkwoorden en vaste combinaties', cfg.lv) +
+      '</fieldset></div><div>' +
+      '<fieldset><legend>Onderwerpen</legend>' + catBoxes + '</fieldset>' +
+      '<fieldset><legend>Aantal vragen</legend><select id="n">' +
+      [10, 15, 20].map(function (v) { return '<option value="' + v + '"' + (cfg.n === v ? ' selected' : '') + '>' + v + ' vragen</option>'; }).join('') +
+      '</select><label class="choice" style="margin-top:10px"><input type="checkbox" id="timer"' + (cfg.timer ? ' checked' : '') + '>Tijdsdruk: ' + SECS + ' seconden per vraag</label>' +
+      '<div class="poolinfo" id="poolinfo"></div></fieldset></div></div>' +
+      '<div class="row"><button class="btn" id="go" type="button">Start</button></div></section>';
+
+    function read() {
+      cfg.mode = stage.querySelector('input[name=mode]:checked').value;
+      cfg.lv = +stage.querySelector('input[name=lv]:checked').value;
+      cfg.cats = [].map.call(stage.querySelectorAll('input[name=cat]:checked'), function (e) { return e.value; });
+      cfg.n = +$('#n').value;
+      cfg.timer = $('#timer').checked;
+      var p = pool().length;
+      $('#poolinfo').textContent = p ? 'Beschikbaar met deze keuze: ' + p + ' zinnen' + (p < cfg.n ? ' (je krijgt er ' + p + ')' : '') : 'Kies minstens één onderwerp.';
+      $('#go').disabled = !p;
+    }
+    stage.onchange = read;
+    read();
+    $('#go').onclick = function () { startGame(buildQueue()); };
+  }
+
+  function buildQueue() {
+    var items = shuffle(pool()).slice(0, cfg.n);
+    return items.map(function (it) {
+      return { it: it, mode: cfg.mode === 'mix' ? (Math.random() < 0.65 ? 'fill' : 'case') : cfg.mode };
+    });
+  }
+
+  function startGame(queue) {
+    S = { q: queue, i: 0, score: 0, streak: 0, best: 0, ok: 0, answered: false, hint: false, stats: {}, mist: [], open: false };
+    renderQ();
+  }
+
+  /* ---------- Vraagscherm ---------- */
+  var timer = null, t0 = 0;
+  function clearTimer() { if (timer) { clearInterval(timer); timer = null; } }
+
+  function renderQ() {
+    var q = S.q[S.i], it = q.it, p = parts(it);
+    S.answered = false; S.hint = false;
+    q.opts = q.mode === 'fill'
+      ? shuffle(it.o.slice()).map(function (t) { return { id: t, label: t }; })
+      : CASES.map(function (c) { return { id: c[0], label: c[1], sub: c[2] }; });
+    var sentence = q.mode === 'fill'
+      ? esc(p.before) + '<span class="gap" id="gap">&nbsp;</span>' + esc(p.after)
+      : esc(p.before) + '<mark>' + esc(p.hl) + '</mark>' + esc(p.after);
+    var opts = q.opts.map(function (o, i) {
+      return '<button type="button" class="opt" data-i="' + i + '"><span class="n">' + (i + 1) + '</span><span>' + esc(o.label) + (o.sub ? '<small>' + o.sub + '</small>' : '') + '</span></button>';
+    }).join('');
+    stage.innerHTML =
+      '<section class="card">' +
+      '<div class="stats"><span>Vraag <b>' + (S.i + 1) + '</b> van ' + S.q.length + '</span><span>Score <b id="sc">' + S.score + '</b></span><span>Reeks <b id="st">' + S.streak + '</b></span></div>' +
+      '<div class="prog"><i style="width:' + (S.i / S.q.length * 100) + '%"></i></div>' +
+      (cfg.timer ? '<div class="tbar"><i id="tbar"></i></div>' : '') +
+      '<span class="cat">' + CATS[it.k] + '</span>' +
+      '<div class="prompt">' + (q.mode === 'fill' ? 'Kies de juiste vorm.' : 'Welke naamval heeft het gemarkeerde deel?') + '</div>' +
+      '<div class="sentence" lang="de">' + sentence + '</div>' +
+      '<div class="opts" role="group" aria-label="Antwoorden">' + opts + '</div>' +
+      '<div class="hintrow"><button type="button" class="hintbtn" id="hintbtn">Hint (kost 3 punten)</button></div>' +
+      '<div id="hintbox"></div><div id="fb" aria-live="polite"></div></section>';
+    [].forEach.call(stage.querySelectorAll('.opt'), function (b) { b.onclick = function () { answer(+b.dataset.i); }; });
+    $('#hintbtn').onclick = showHint;
+    startTimer();
+  }
+
+  function startTimer() {
+    clearTimer();
+    if (!cfg.timer) return;
+    t0 = Date.now();
+    var bar = $('#tbar');
+    timer = setInterval(function () {
+      var left = SECS * 1000 - (Date.now() - t0);
+      if (bar) bar.style.width = Math.max(0, left / (SECS * 10)) + '%';
+      if (left <= 0) { clearTimer(); answer(-1); }
+    }, 100);
+  }
+
+  function showHint() {
+    if (S.answered || S.hint) return;
+    S.hint = true;
+    $('#hintbox').innerHTML = '<div class="hint"><strong>Hint.</strong> ' + fmt(hintFor(S.q[S.i].it)) + '</div>';
+    $('#hintbtn').disabled = true;
+  }
+
+  function answer(idx) {
+    if (S.answered) return;
+    S.answered = true; clearTimer();
+    var q = S.q[S.i], it = q.it, p = parts(it);
+    var fill = q.mode === 'fill';
+    var correctId = fill ? it.a : it.c;
+    var chosen = idx >= 0 ? q.opts[idx] : null;
+    var ok = !!chosen && chosen.id === correctId;
+    var pts = 0;
+    if (ok) {
+      S.streak++; S.ok++;
+      pts = (S.hint ? 7 : 10) + Math.min(S.streak - 1, 5) * 2;
+      S.score += pts;
+    } else {
+      S.streak = 0;
+      S.mist.push({ it: it, mode: q.mode });
+    }
+    S.best = Math.max(S.best, S.streak);
+    var st = S.stats[it.k] || (S.stats[it.k] = { n: 0, ok: 0 });
+    st.n++; if (ok) st.ok++;
+
+    [].forEach.call(stage.querySelectorAll('.opt'), function (b, i) {
+      b.disabled = true;
+      if (q.opts[i].id === correctId) b.classList.add('correct');
+      else if (i === idx) b.classList.add('wrong');
+      else b.classList.add('dim');
+    });
+    if (fill) { var g = $('#gap'); g.textContent = it.a; g.className = 'gap ' + (ok ? 'ok' : 'bad'); }
+    $('#sc').textContent = S.score; $('#st').textContent = S.streak;
+    $('#hintbtn').disabled = true;
+
+    var head = ok ? 'Juist.' : (chosen ? 'Niet juist.' : 'Tijd om.');
+    var ptsTxt = ok ? '<span class="pts">+' + pts + ' punten</span>' : '';
+    var caseName = CASES.filter(function (c) { return c[0] === it.c; })[0][1];
+    var ansLine = fill
+      ? 'Juiste vorm: <em class="de">' + esc(p.hl) + '</em> (' + caseName + ')'
+      : 'Juiste naamval: <em class="de">' + caseName + '</em>, in de zin <em class="de">' + esc(p.hl) + '</em>';
+    var why = '';
+    if (!ok && chosen) {
+      if (fill) { var w = explainWrong(it, chosen.id); if (w) why = '<p><strong>Jouw keuze.</strong> ' + fmt(w) + '</p>'; }
+      else why = '<p><strong>Jouw keuze.</strong> Je koos de ' + chosen.label + '. Hier is dat niet de naamval.</p>';
+    }
+    var last = S.i === S.q.length - 1;
+    $('#fb').innerHTML = '<div class="fb ' + (ok ? 'ok' : 'bad') + '"><div class="fb-head">' + head + ptsTxt + '</div>' +
+      '<p>' + ansLine + '</p>' + why + '<p><strong>Waarom?</strong> ' + fmt(it.r) + '</p></div>' +
+      '<div class="row"><button class="btn" id="next" type="button">' + (last ? 'Resultaat bekijken' : 'Volgende vraag') + '</button></div>';
+    $('#next').onclick = next;
+    $('#next').focus();
+  }
+
+  function next() {
+    if (S.i < S.q.length - 1) { S.i++; renderQ(); scrollGame(); } else { showEnd(); }
+  }
+
+  /* ---------- Eindscherm ---------- */
+  function showEnd() {
+    clearTimer();
+    var n = S.q.length, pct = Math.round(S.ok / n * 100);
+    var title = pct >= 90 ? 'Uitstekend' : pct >= 75 ? 'Goed gedaan' : pct >= 60 ? 'Op de goede weg' : 'Nog even oefenen';
+    var bars = Object.keys(CATS).filter(function (k) { return S.stats[k]; }).map(function (k) {
+      var s = S.stats[k], pc = Math.round(s.ok / s.n * 100);
+      return '<div class="bar"><span>' + CATS[k] + '</span><span class="t"><i style="width:' + pc + '%"></i></span><span>' + s.ok + ' van ' + s.n + '</span></div>';
+    }).join('');
+    var mist = S.mist.map(function (m) {
+      var it = m.it, p = parts(it);
+      return '<div class="mist"><div class="sentence" lang="de">' + esc(p.before) + '<mark>' + esc(p.hl) + '</mark>' + esc(p.after) + '</div><p>' + fmt(it.r) + '</p></div>';
+    }).join('');
+    stage.innerHTML =
+      '<section class="card"><h1>' + title + '</h1>' +
+      '<div class="score">' + S.score + ' <span style="font-size:18px;font-weight:normal;color:var(--muted)">punten</span></div>' +
+      '<p style="margin-top:8px">' + S.ok + ' van ' + n + ' juist (' + pct + '%). Langste reeks: ' + S.best + '.</p>' +
+      '<h2 style="margin-top:22px">Per onderwerp</h2>' + bars +
+      (S.mist.length ? '<h2 style="margin-top:26px">Dit mag je nog herhalen</h2>' + mist : '<p style="margin-top:20px"><strong>Geen enkele fout.</strong></p>') +
+      '<div class="row">' +
+      (S.mist.length ? '<button class="btn" id="redo" type="button">Fouten opnieuw oefenen</button>' : '') +
+      '<button class="btn alt" id="again" type="button">Nieuwe ronde</button>' +
+      '<button class="btn alt" id="home" type="button">Instellingen</button></div></section>';
+    var r = $('#redo');
+    if (r) r.onclick = function () { startGame(shuffle(S.mist.slice())); };
+    $('#again').onclick = function () { startGame(buildQueue()); };
+    $('#home').onclick = showStart;
+    scrollGame();
+  }
+
+  /* ---------- Spiekbrief ---------- */
+  function sheetHtml() {
+    return '<div class="sheet-head"><h2 style="margin:0">Spiekbrief</h2><button class="btn alt" id="closeSheet" type="button">Sluiten</button></div>' +
+      '<h3>Bepaald lidwoord</h3><table><tr><th></th><th>mannelijk</th><th>vrouwelijk</th><th>onzijdig</th><th>meervoud</th></tr>' +
+      '<tr><td class="lbl">Nominativ</td><td>der</td><td>die</td><td>das</td><td>die</td></tr>' +
+      '<tr><td class="lbl">Akkusativ</td><td>den</td><td>die</td><td>das</td><td>die</td></tr>' +
+      '<tr><td class="lbl">Dativ</td><td>dem</td><td>der</td><td>dem</td><td>den (+ -n)</td></tr>' +
+      '<tr><td class="lbl">Genitiv</td><td>des (+ -s/-es)</td><td>der</td><td>des (+ -s/-es)</td><td>der</td></tr></table>' +
+      '<h3>Onbepaald lidwoord (ook mein-, dein-, sein-, ihr-, unser-, kein-)</h3><table><tr><th></th><th>mannelijk</th><th>vrouwelijk</th><th>onzijdig</th><th>meervoud</th></tr>' +
+      '<tr><td class="lbl">Nominativ</td><td>ein</td><td>eine</td><td>ein</td><td>keine, meine ...</td></tr>' +
+      '<tr><td class="lbl">Akkusativ</td><td>einen</td><td>eine</td><td>ein</td><td>keine, meine ...</td></tr>' +
+      '<tr><td class="lbl">Dativ</td><td>einem</td><td>einer</td><td>einem</td><td>keinen, meinen ...</td></tr>' +
+      '<tr><td class="lbl">Genitiv</td><td>eines</td><td>einer</td><td>eines</td><td>keiner, meiner ...</td></tr></table>' +
+      '<h3>Persoonlijke voornaamwoorden</h3><table><tr><th>Nominativ</th><th>Akkusativ</th><th>Dativ</th></tr>' +
+      '<tr><td>ich</td><td>mich</td><td>mir</td></tr><tr><td>du</td><td>dich</td><td>dir</td></tr>' +
+      '<tr><td>er</td><td>ihn</td><td>ihm</td></tr><tr><td>sie (enkelvoud)</td><td>sie</td><td>ihr</td></tr>' +
+      '<tr><td>es</td><td>es</td><td>ihm</td></tr><tr><td>wir</td><td>uns</td><td>uns</td></tr>' +
+      '<tr><td>ihr</td><td>euch</td><td>euch</td></tr><tr><td>sie (meervoud)</td><td>sie</td><td>ihnen</td></tr></table>' +
+      '<h3>Voorzetsels</h3><ul>' +
+      '<li><strong>Akkusativ:</strong> durch, für, gegen, ohne, um</li>' +
+      '<li><strong>Dativ:</strong> aus, außer, bei, mit, nach, seit, von, zu</li>' +
+      '<li><strong>Genitiv:</strong> während, wegen, trotz, statt (anstatt), innerhalb, außerhalb</li>' +
+      '<li><strong>Wisselvoorzetsels:</strong> an, auf, hinter, in, neben, über, unter, vor, zwischen. Plaats (wo?) = Dativ. Richting (wohin?) = Akkusativ.</li></ul>' +
+      '<h3>Werkwoorden</h3><ul>' +
+      '<li><strong>Dativ:</strong> helfen, danken, gehören, gefallen, folgen, antworten, gratulieren, passen, schmecken, fehlen, zuhören, leidtun</li>' +
+      '<li><strong>Akkusativ:</strong> besuchen, kennen, brauchen, fragen, vermissen, anrufen, einladen</li>' +
+      '<li><strong>Genitiv (formeel):</strong> gedenken, bedürfen, sich bedienen, anklagen</li>' +
+      '<li><strong>Nominativ:</strong> sein, werden, bleiben</li></ul>' +
+      '<h3>Vragen die helpen</h3><ul><li>Nominativ: wer? was? (onderwerp)</li><li>Akkusativ: wen? was? (lijdend voorwerp)</li><li>Dativ: wem? (meewerkend voorwerp)</li><li>Genitiv: wessen? (bezit)</li></ul>';
+  }
+  function openSheet() { $('#sheet').innerHTML = sheetHtml(); $('#modal').hidden = false; $('#closeSheet').onclick = closeSheet; $('#closeSheet').focus(); }
+  function closeSheet() { $('#modal').hidden = true; }
+  $('#btnSheet').onclick = openSheet;
+  $('#modal').addEventListener('click', function (e) { if (e.target === this) closeSheet(); });
+
+  /* ---------- Toetsenbord ---------- */
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { closeSheet(); return; }
+    if (!$('#modal').hidden || !S || !stage.querySelector('.opts')) return;
+    var tag = (e.target.tagName || '').toLowerCase();
+    if (!S.answered) {
+      if (e.key >= '1' && e.key <= '4') { answer(+e.key - 1); }
+      else if ((e.key === 'h' || e.key === 'H') && tag !== 'input') { showHint(); }
+    } else if (e.key === 'Enter' && tag !== 'button') { next(); }
+  });
+
+  showStart();
+})();
+
+</script>
+</body>
+</html>
